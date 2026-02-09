@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import web.models.User;
 import web.service.UserService;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/users")
@@ -36,7 +36,7 @@ public class UserController {
     }
 
     @PostMapping
-    public String create(@ModelAttribute("user") @Valid User user, BindingResult bindingResult){g
+    public String create(@ModelAttribute("user") @Valid User user, BindingResult bindingResult){
 
         if(bindingResult.hasErrors()){
 

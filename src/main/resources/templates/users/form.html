@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+</head>
+<body>
+<h2>Save User</h2>
+
+<form th:action="@{/templates/users}" th:object="${user}" th:method="POST">
+    <input type="hidden" th:field="*{id}"/>
+
+    <p>
+        <label for="name">Имя:</label>
+        <input type="text" th:field="*{name}" id="name"/>
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
+    </p>
+
+    <p>
+        <label for="email">Email:</label>
+        <input type="text" th:field="*{email}" id="email"/>
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
+    </p>
+
+    <input type="submit" value="Save"/>
+</form>
+
+<br/>
+<a th:href="@{/templates/users}">Back to list</a>
+</body>
+</html>
